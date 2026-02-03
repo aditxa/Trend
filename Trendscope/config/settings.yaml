@@ -1,0 +1,61 @@
+# API Credentials
+reddit:
+  client_id: "YOUR_CLIENT_ID"
+  client_secret: "YOUR_CLIENT_SECRET"
+  user_agent: "TrendScope/1.0 by YourUsername"
+  username: "your_username"
+  password: "your_password"
+
+# Data Paths
+paths:
+  raw_data: "/data/raw"
+  processed_data: "/data/processed"
+  models: "/data/models"
+  pushshift_archives: "/data/raw/pushshift"
+  
+# Database Configuration
+database:
+  postgres:
+    host: "localhost"
+    port: 5432
+    database: "trendscope"
+    user: "trendscope_user"
+    password: "secure_password"
+  redis:
+    host: "localhost"
+    port: 6379
+
+# NLP Models
+nlp:
+  ner_model: "bert-base-cased"
+  embedding_model: "all-MiniLM-L6-v2"
+  sentiment_model: "roberta-base-sentiment"
+  spacy_model: "en_core_web_trf"
+
+# Molecular Analysis
+molecular:
+  flavordb_path: "/data/flavordb/FDB_molecule_dump.csv"
+  similarity_threshold: 0.85
+  fingerprint_type: "morgan2"
+  radius: 2
+
+# Trend Detection
+trends:
+  window_size: 7
+  zscore_threshold: 2.5
+  min_mentions: 50
+  decay_factor: 0.85
+
+# Distributed Processing
+distributed:
+  use_spark: true
+  spark_master: "local[*]"
+  ray_cluster: "auto"
+  chunk_size: 100000
+  max_memory: "16G"
+
+# Monitoring
+monitoring:
+  mlflow_tracking_uri: "http://localhost:5000"
+  wandb_project: "trendscope"
+  prometheus_port: 9090
